@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaTeX ↔ Unicode Converter</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>LaTeX ↔ Unicode Converter</h1>
+            <p>Convert between LaTeX commands and Unicode characters</p>
+        </header>
+        
+        <main>
+            <div class="converter">
+                <div class="input-section">
+                    <div class="label-container">
+                        <label for="input-text" id="input-label">LaTeX Input:</label>
+                        <button class="copy-button" id="copy-input" title="Copy input">
+                            <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <textarea 
+                        id="input-text" 
+                        placeholder="Type LaTeX commands like \alpha, \mathcal{H}, \beta..."
+                        rows="8"
+                    ></textarea>
+                </div>
+                
+                <div class="controls">
+                    <button id="swap-button" title="Swap input and output">
+                        <span class="swap-icon">⇄</span>
+                    </button>
+                </div>
+                
+                <div class="output-section">
+                    <div class="label-container">
+                        <label for="output-text" id="output-label">Unicode Output:</label>
+                        <button class="copy-button" id="copy-output" title="Copy output">
+                            <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <textarea 
+                        id="output-text" 
+                        placeholder="Unicode characters will appear here..."
+                        rows="8"
+                        readonly
+                    ></textarea>
+                </div>
+            </div>
+            
+            <div class="examples">
+                <h3>Examples:</h3>
+                <div class="example-grid">
+                    <div class="example-item">
+                        <code>\alpha</code> <span>⟷</span> <span>α</span>
+                    </div>
+                    <div class="example-item">
+                        <code>\mathcal{H}</code> <span>⟷</span> <span>ℋ</span>
+                    </div>
+                    <div class="example-item">
+                        <code>\beta</code> <span>⟷</span> <span>β</span>
+                    </div>
+                    <div class="example-item">
+                        <code>\gamma</code> <span>⟷</span> <span>γ</span>
+                    </div>
+                    <div class="example-item">
+                        <code>\sum</code> <span>⟷</span> <span>∑</span>
+                    </div>
+                    <div class="example-item">
+                        <code>\int</code> <span>⟷</span> <span>∫</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Inspired by <a href="https://www.unicodeit.net/">unicodeit</a>, avaiable at <a href="https://github.com/Mapaor/unicode-latex">GitHub</a>.</p>
+        </footer>
+    </div>
+    
+    <script type="module">
+        import { initializeApp } from './utils.js';
+        
+        // Initialize the application after the DOM is loaded
+        document.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+</body>
+</html>
